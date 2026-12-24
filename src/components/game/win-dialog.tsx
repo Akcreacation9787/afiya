@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { BRAND } from "@/lib/brand";
 import { formatDateTime } from "@/lib/format";
 import type { SpinCoupon, SpinResult } from "@/lib/game-types";
+import { getPrizeImage } from "@/lib/prizes";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -124,6 +125,7 @@ export function WinDialog({ open, onOpenChange, result }: WinDialogProps) {
   if (!result) return null;
 
   const { prize, coupon, alreadyPlayed } = result;
+  const offerImage = getPrizeImage(prize.prizeKey);
   const isWin = result.isWin && Boolean(coupon);
   const couponStatus = coupon ? STATUS_COPY[coupon.status] : null;
 
@@ -196,13 +198,18 @@ export function WinDialog({ open, onOpenChange, result }: WinDialogProps) {
               )}
               <div
                 className={cn(
-                  "relative grid size-24 place-items-center rounded-full text-5xl shadow-[0_14px_30px_rgba(0,0,0,0.3)] ring-4",
+                  "relative grid size-24 place-items-center overflow-hidden rounded-full text-5xl shadow-[0_14px_30px_rgba(0,0,0,0.3)] ring-4",
                   isWin
                     ? "bg-gradient-to-b from-cream-50 to-gold-200 ring-gold-400"
                     : "bg-cream-50/10 ring-cream-50/20",
                 )}
               >
-                <span aria-hidden="true">{prize.icon}</span>
+                {offerImage ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img src={offerImage} alt={prize.name} className="size-full object-cover" />
+                ) : (
+                  <span aria-hidden="true">{prize.icon}</span>
+                )}
               </div>
             </div>
 

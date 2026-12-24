@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { eq } from "drizzle-orm";
+import { eq, notInArray } from "drizzle-orm";
 import { DEFAULT_PRIZES } from "@/lib/prizes";
 import { getDb } from "./index";
 import { admins, prizes, settings } from "./schema";
@@ -30,6 +30,12 @@ export async function seedDatabase() {
   } else {
     console.log("[seed] Admin account already exists; skipped.");
   }
+
+  const activeKeys = DEFAULT_PRIZES.map((prize) => prize.prizeKey);
+  await db
+    .update(prizes)
+    .set({ isActive: false, weight: 0 })
+    .where(notInArray(prizes.prizeKey, activeKeys));
 
   const existingPrizes = await db.select({ prizeKey: prizes.prizeKey }).from(prizes);
   const existingKeys = new Set(existingPrizes.map((row) => row.prizeKey));

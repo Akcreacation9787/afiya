@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { BRAND, GAME } from "@/lib/brand";
 import type { PublicGameConfig } from "@/lib/game-types";
-import { FALLBACK_PRIZES, toPublicPrize } from "@/lib/prizes";
+import { FALLBACK_PRIZES, getPrizeImage, toPublicPrize } from "@/lib/prizes";
 import { getPublicGameConfig } from "@/lib/game";
 import { GameClient } from "@/components/game/game-client";
 import { InstagramIcon } from "@/components/icons";
@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Aafiya Snacks | Spin & Win Game — Fresh & Tasty",
   description:
-    "Spin the Aafiya Snacks wheel and win ₹20 or ₹50 discounts, 5% or 10% off, a free snack, Buy 1 Get 1, or a surprise gift. One customer, one spin. Redeem at Sayalgudi Main Bazaar.",
+    "Spin the Aafiya Snacks 5-combo wheel and unlock Seed Combo Offer, Villages Combo, 50g Nuts Combo, 100g Nuts Combo, or Snacks Combo. One customer, one spin. Redeem at Sayalgudi Main Bazaar.",
 };
 
 async function loadGameConfig(): Promise<PublicGameConfig & { loadError: boolean }> {
@@ -54,11 +54,12 @@ async function loadGameConfig(): Promise<PublicGameConfig & { loadError: boolean
 }
 
 const MARQUEE_ITEMS = [
+  "Seed Combo Offer",
+  "Villages Combo",
+  "50g Nuts Combo",
+  "100g Nuts Combo",
+  "Snacks Combo",
   "Fresh & Tasty",
-  "Free Snack",
-  "₹20 Discount",
-  "Buy 1 Get 1",
-  "Surprise Gift",
   "Spin & Win",
   "Sayalgudi",
 ];
@@ -108,34 +109,53 @@ function PrizeShowcase({ prizes }: { prizes: PublicGameConfig["prizes"] }) {
             இன்றைய அட்டகாசமான பரிசுகள்
           </p>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-cream-100/65 sm:text-base">
-            Every segment has a real reward behind it — except one. The wheel decides, our server picks, and your coupon makes it official.
+            Spin our 5-combo offer wheel. Every spin lands on one of our special Christmas &amp; New Year combo offers with your unique coupon.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {prizes.map((prize) => (
-            <article
-              key={prize.id}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-cream-50/10 bg-cream-50/[0.055] p-4 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-gold-400/40 hover:bg-cream-50/[0.09] sm:p-5"
-            >
-              <span className="absolute top-3.5 right-3.5 rounded-full border border-cream-50/10 bg-forest-950/30 px-2 py-0.5 text-[9px] font-extrabold tracking-[0.12em] text-gold-300 uppercase">
-                {prize.isWin ? "Win" : "Try again"}
-              </span>
-              <span
-                className="grid size-14 place-items-center rounded-2xl text-[1.7rem] shadow-[0_10px_20px_rgba(0,0,0,0.25)] ring-2 ring-white/25 transition duration-300 group-hover:scale-110 sm:size-16 sm:text-3xl"
-                style={{ backgroundColor: prize.color }}
-                aria-hidden="true"
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {prizes.map((prize) => {
+            const offerImage = getPrizeImage(prize.prizeKey);
+            return (
+              <article
+                key={prize.id}
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-cream-50/15 bg-cream-50/[0.06] backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-gold-400/50 hover:bg-cream-50/[0.1]"
               >
-                {prize.icon}
-              </span>
-              <h3 className="mt-4 font-display text-lg leading-tight font-bold text-cream-50 sm:text-xl">{prize.name}</h3>
-              <p className="mt-1.5 text-[11.5px] leading-relaxed text-cream-100/65 sm:text-xs">{prize.description}</p>
-            </article>
-          ))}
+                {offerImage ? (
+                  <div className="relative aspect-[9/10] w-full overflow-hidden bg-forest-900">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={offerImage}
+                      alt={prize.name}
+                      loading="lazy"
+                      className="size-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute top-2.5 right-2.5 rounded-full border border-gold-300/40 bg-forest-950/80 px-2.5 py-0.5 text-[9px] font-extrabold tracking-[0.12em] text-gold-300 uppercase backdrop-blur-sm">
+                      Combo Offer
+                    </span>
+                  </div>
+                ) : (
+                  <div className="px-4 pt-4">
+                    <span
+                      className="grid size-14 place-items-center rounded-2xl text-[1.7rem] shadow-[0_10px_20px_rgba(0,0,0,0.25)] ring-2 ring-white/25 transition duration-300 group-hover:scale-110 sm:size-16 sm:text-3xl"
+                      style={{ backgroundColor: prize.color }}
+                      aria-hidden="true"
+                    >
+                      {prize.icon}
+                    </span>
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-4">
+                  <h3 className="font-display text-lg leading-tight font-bold text-cream-50">{prize.name}</h3>
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-cream-100/70">{prize.description}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         <p className="mt-7 text-center text-xs font-medium text-cream-100/50">
-          &ldquo;Better Luck Next Time&rdquo; is not a prize and does not create a coupon. One spin per mobile number.
+          All 5 segments on the wheel are combo offers. One spin per mobile number.
         </p>
       </div>
     </section>
@@ -267,7 +287,7 @@ export default async function HomePage() {
     },
     {
       title: "Unique coupon codes",
-      text: "Each winning spin creates one unique coupon code. “Better Luck Next Time” is not a prize and does not create a coupon.",
+      text: "Each spin lands on one of our 5 combo offers and creates one unique coupon code.",
     },
     {
       title: "Redemption window",
@@ -283,7 +303,7 @@ export default async function HomePage() {
     },
     {
       title: "Prize conditions",
-      text: "Discounts apply to your snack purchase at the store. For Buy 1 Get 1, the free item must be of equal or lower value than the paid item. For Free Snack and Surprise Gift, the item is chosen by the store. Prizes cannot be exchanged for cash.",
+      text: "Combo offer coupons apply only to the exact combo shown on your coupon at Aafiya Snacks while stock lasts. Offers cannot be exchanged for cash.",
     },
     {
       title: "Staff verification is final",
@@ -312,12 +332,12 @@ export default async function HomePage() {
               {/* headline column */}
               <div className="relative text-center lg:text-left">
                 <div className="pointer-events-none absolute -top-6 right-0 z-10 hidden rotate-6 rounded-2xl border-2 border-gold-500/60 bg-cream-50 px-4 py-3 text-left text-forest-950 shadow-[0_16px_30px_rgba(0,0,0,0.3)] xl:block animate-float-soft">
-                  <p className="text-[9px] font-extrabold tracking-[0.2em] text-spice-600 uppercase">Instant win</p>
-                  <p className="mt-0.5 font-display text-xl font-black">🍿 Free Snack</p>
+                  <p className="text-[9px] font-extrabold tracking-[0.2em] text-spice-600 uppercase">Seed combo</p>
+                  <p className="mt-0.5 font-display text-xl font-black">🌱 ₹290 Offer</p>
                 </div>
                 <div className="pointer-events-none absolute bottom-24 -left-3 z-10 hidden -rotate-6 rounded-2xl border-2 border-gold-500/60 bg-spice-500 px-4 py-3 text-left text-cream-50 shadow-[0_16px_30px_rgba(0,0,0,0.3)] xl:block animate-float-soft [animation-delay:1.2s]">
-                  <p className="text-[9px] font-extrabold tracking-[0.2em] text-gold-200 uppercase">Flat off</p>
-                  <p className="mt-0.5 font-display text-2xl font-black">₹50 OFF</p>
+                  <p className="text-[9px] font-extrabold tracking-[0.2em] text-gold-200 uppercase">100g nuts</p>
+                  <p className="mt-0.5 font-display text-2xl font-black">₹600 Offer</p>
                 </div>
 
                 <p className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.18em] text-gold-200 uppercase">

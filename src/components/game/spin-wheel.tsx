@@ -4,7 +4,7 @@ import { useId } from "react";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { splitPrizeLabel } from "@/lib/format";
-import type { PublicPrize } from "@/lib/prizes";
+import { getPrizeImage, type PublicPrize } from "@/lib/prizes";
 
 const SIZE = 500;
 const CENTER = SIZE / 2;
@@ -107,17 +107,15 @@ export function SpinWheel({
                 <stop offset="100%" stopColor="#4a2c12" />
               </radialGradient>
               {prizes.map((prize, index) => (
-                <linearGradient
-                  key={prize.id}
-                  id={`wedge-${uid}-${index}`}
-                  x1="0"
-                  y1="0"
-                  x2="0"
-                  y2="1"
-                >
-                  <stop offset="0%" stopColor={prize.color} stopOpacity="0.92" />
-                  <stop offset="100%" stopColor={prize.color} />
-                </linearGradient>
+                <g key={prize.id}>
+                  <linearGradient id={`wedge-${uid}-${index}`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={prize.color} stopOpacity="0.92" />
+                    <stop offset="100%" stopColor={prize.color} />
+                  </linearGradient>
+                  <clipPath id={`offer-clip-${uid}-${index}`}>
+                    <path d={wedgePath(-angle / 2, angle / 2, WEDGE_RADIUS)} />
+                  </clipPath>
+                </g>
               ))}
             </defs>
 
@@ -138,6 +136,7 @@ export function SpinWheel({
             {prizes.map((prize, index) => {
               const start = -angle / 2;
               const end = angle / 2;
+              const offerImage = getPrizeImage(prize.prizeKey);
               const [firstLine, secondLine] = splitPrizeLabel(prize.name);
               const centerAngle = index * angle;
               const restingScreenAngle = (centerAngle + restingRotation) % 360;
@@ -148,6 +147,10 @@ export function SpinWheel({
               // first line closer to the centre to keep the reading order right.
               const firstY = flip ? 131 : 106;
               const secondY = flip ? 106 : 131;
+              const imageWidth = Math.min(SIZE - 48, Math.ceil(2 * WEDGE_RADIUS * Math.sin(((angle / 2) * Math.PI) / 180)) + 16);
+              const imageX = CENTER - imageWidth / 2;
+              const badgeY = 58;
+              const badgeWidth = prize.name.length > 14 ? 148 : 136;
 
               return (
                 <g key={prize.id} transform={`rotate(${centerAngle} ${CENTER} ${CENTER})`}>
@@ -158,29 +161,76 @@ export function SpinWheel({
                     strokeWidth="2.5"
                     strokeLinejoin="round"
                   />
-                  <text
-                    x={CENTER}
-                    y={72}
-                    textAnchor="middle"
-                    fontSize="31"
-                    style={{ fontFamily: '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif' }}
-                    transform={flip ? `rotate(180 ${CENTER} 72)` : undefined}
-                  >
-                    {prize.icon}
-                  </text>
-                  <text
-                    x={CENTER}
-                    y={firstY}
-                    textAnchor="middle"
-                    fill={prize.textColor}
-                    fontSize={firstSize}
-                    fontWeight="800"
-                    transform={flip ? `rotate(180 ${CENTER} ${firstY})` : undefined}
-                    style={{ fontFamily: '"DM Sans", var(--font-dm-sans), sans-serif' }}
-                  >
-                    {firstLine}
-                  </text>
-                  {secondLine && (
+                  {offerImage ? (
+                    <>
+                      <image
+                        href={offerImage}
+                        x={imageX}
+                        y={CENTER - WEDGE_RADIUS}
+                        width={imageWidth}
+                        height={WEDGE_RADIUS}
+                        preserveAspectRatio="xMidYMid slice"
+                        clipPath={`url(#offer-clip-${uid}-${index})`}
+                      />
+                      <path
+                        d={wedgePath(start, end, WEDGE_RADIUS)}
+                        fill="none"
+                        stroke="#fff3cf"
+                        strokeWidth="3"
+                        strokeLinejoin="round"
+                      />
+                      <g transform={flip ? `rotate(180 ${CENTER} ${badgeY})` : undefined}>
+                        <rect
+                          x={CENTER - badgeWidth / 2}
+                          y={badgeY - 12}
+                          width={badgeWidth}
+                          height={24}
+                          rx={12}
+                          fill="#0b3224"
+                          fillOpacity="0.92"
+                          stroke="#eebc45"
+                          strokeWidth="1.5"
+                        />
+                        <text
+                          x={CENTER}
+                          y={badgeY + 4}
+                          textAnchor="middle"
+                          fill="#fff8e8"
+                          fontSize="11.5"
+                          fontWeight="800"
+                          style={{ fontFamily: '"DM Sans", var(--font-dm-sans), sans-serif' }}
+                        >
+                          {prize.name}
+                        </text>
+                      </g>
+                    </>
+                  ) : (
+                    <>
+                      <text
+                        x={CENTER}
+                        y={72}
+                        textAnchor="middle"
+                        fontSize="31"
+                        style={{ fontFamily: '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif' }}
+                        transform={flip ? `rotate(180 ${CENTER} 72)` : undefined}
+                      >
+                        {prize.icon}
+                      </text>
+                      <text
+                        x={CENTER}
+                        y={firstY}
+                        textAnchor="middle"
+                        fill={prize.textColor}
+                        fontSize={firstSize}
+                        fontWeight="800"
+                        transform={flip ? `rotate(180 ${CENTER} ${firstY})` : undefined}
+                        style={{ fontFamily: '"DM Sans", var(--font-dm-sans), sans-serif' }}
+                      >
+                        {firstLine}
+                      </text>
+                    </>
+                  )}
+                  {!offerImage && secondLine && (
                     <text
                       x={CENTER}
                       y={secondY}

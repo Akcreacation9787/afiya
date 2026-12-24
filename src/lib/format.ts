@@ -105,14 +105,11 @@ export function istDateKey(date: Date): string {
 /** Break a prize name into one or two short lines for the wheel. */
 export function splitPrizeLabel(name: string): [string, string?] {
   const known: Record<string, [string, string?]> = {
-    "₹20 Discount": ["₹20", "Discount"],
-    "₹50 Discount": ["₹50", "Discount"],
-    "5% Discount": ["5%", "Discount"],
-    "10% Discount": ["10%", "Discount"],
-    "Free Snack": ["Free", "Snack"],
-    "Buy 1 Get 1": ["Buy 1", "Get 1"],
-    "Surprise Gift": ["Surprise", "Gift"],
-    "Better Luck Next Time": ["Better Luck", "Next Time"],
+    "Seed Combo Offer": ["Seed Combo", "Offer"],
+    "Villages Combo": ["Villages", "Combo"],
+    "50g Nuts Combo": ["50g Nuts", "Combo"],
+    "100g Nuts Combo": ["100g Nuts", "Combo"],
+    "Snacks Combo": ["Snacks", "Combo"],
   };
   if (known[name]) return known[name];
   const words = name.trim().split(/\s+/);

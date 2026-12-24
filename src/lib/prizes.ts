@@ -12,105 +12,85 @@ export type DefaultPrize = {
 };
 
 /**
- * Default wheel layout and prize weights. Weights are in basis points:
- * 10000 = 100%. All eight weights add up to 100%.
+ * Optimized offer poster image for each combo prize key.
+ * Full-resolution originals are kept in `public/offers/`.
+ */
+export const PRIZE_IMAGE_BY_KEY: Record<string, string> = {
+  seed_combo_offer: "/offers/wheel/seed-combo-offer.jpg",
+  villages_combo: "/offers/wheel/snacks-combo.jpg?v=2",
+  nuts_combo_50g: "/offers/wheel/50g-nuts-combo.jpg",
+  nuts_combo_100g: "/offers/wheel/100g-nuts-combo.jpg",
+  snacks_combo: "/offers/wheel/villages-combo.jpg",
+};
+
+export function getPrizeImage(prizeKey: string): string | null {
+  return PRIZE_IMAGE_BY_KEY[prizeKey] ?? null;
+}
+
+/**
+ * Five-segment combo wheel layout and default weights.
+ * Weights are in basis points: 10000 = 100%. Each combo gets 20%.
  */
 export const DEFAULT_PRIZES: DefaultPrize[] = [
   {
-    prizeKey: "discount_20",
-    name: "₹20 Discount",
-    description: "Flat ₹20 off on your snack purchase at the store.",
-    icon: "🏷️",
-    color: "#D62828",
+    prizeKey: "seed_combo_offer",
+    name: "Seed Combo Offer",
+    description: "Flax, Chia, Sunflower & Pumpkin Seeds + Black Raisin (100g each) — Offer Price ₹290.",
+    icon: "🌱",
+    color: "#1F6F43",
     textColor: "#FFF8E8",
-    weight: 1400,
+    weight: 2000,
     isWin: true,
     isActive: true,
     sortOrder: 0,
   },
   {
-    prizeKey: "discount_50",
-    name: "₹50 Discount",
-    description: "Flat ₹50 off on your snack purchase at the store.",
-    icon: "💎",
-    color: "#F2B705",
-    textColor: "#12372A",
-    weight: 300,
+    prizeKey: "villages_combo",
+    name: "Villages Combo",
+    description: "Chinna Paniyaram, Karupatti Thuthal, Karupatti Ottumavu & Kalakala — Offer Price ₹350.",
+    icon: "🏡",
+    color: "#D62828",
+    textColor: "#FFF8E8",
+    weight: 2000,
     isWin: true,
     isActive: true,
     sortOrder: 1,
   },
   {
-    prizeKey: "discount_5",
-    name: "5% Discount",
-    description: "Save 5% on your snack purchase at the store.",
-    icon: "✨",
-    color: "#1F6F43",
-    textColor: "#FFF8E8",
-    weight: 2200,
+    prizeKey: "nuts_combo_50g",
+    name: "50g Nuts Combo",
+    description: "Almond, Cashew, Fig & Pista (50g each) — Offer Price ₹298.",
+    icon: "🥜",
+    color: "#F2B705",
+    textColor: "#12372A",
+    weight: 2000,
     isWin: true,
     isActive: true,
     sortOrder: 2,
   },
   {
-    prizeKey: "discount_10",
-    name: "10% Discount",
-    description: "Save 10% on your snack purchase at the store.",
-    icon: "🔥",
+    prizeKey: "nuts_combo_100g",
+    name: "100g Nuts Combo",
+    description: "Almond, Cashew, Fig & Pista (100g each) — Offer Price ₹600.",
+    icon: "🌰",
     color: "#E76F00",
     textColor: "#FFF8E8",
-    weight: 1000,
+    weight: 2000,
     isWin: true,
     isActive: true,
     sortOrder: 3,
   },
   {
-    prizeKey: "free_snack",
-    name: "Free Snack",
-    description: "One tasty snack from our counter, on the house.",
+    prizeKey: "snacks_combo",
+    name: "Snacks Combo",
+    description: "500g Tang, 400g Milo, Twister Roll, Cream Cracker & Jelly Pocket — Combo Price ₹999.",
     icon: "🍿",
-    color: "#F6E7C1",
-    textColor: "#12372A",
-    weight: 500,
+    color: "#8F1D2C",
+    textColor: "#FFF8E8",
+    weight: 2000,
     isWin: true,
     isActive: true,
     sortOrder: 4,
-  },
-  {
-    prizeKey: "bogo",
-    name: "Buy 1 Get 1",
-    description: "Buy any snack and get one of equal or lower value free.",
-    icon: "👯",
-    color: "#8F1D2C",
-    textColor: "#FFF8E8",
-    weight: 400,
-    isWin: true,
-    isActive: true,
-    sortOrder: 5,
-  },
-  {
-    prizeKey: "surprise_gift",
-    name: "Surprise Gift",
-    description: "A mystery gift from our counter, revealed at the store.",
-    icon: "🎁",
-    color: "#0E7490",
-    textColor: "#FFF8E8",
-    weight: 200,
-    isWin: true,
-    isActive: true,
-    sortOrder: 6,
-  },
-  {
-    prizeKey: "better_luck",
-    name: "Better Luck Next Time",
-    description: "No prize this time. Visit us for fresh & tasty snacks!",
-    icon: "🍀",
-    color: "#5C4A36",
-    textColor: "#FFF8E8",
-    weight: 4000,
-    isWin: false,
-    isActive: true,
-    sortOrder: 7,
   },
 ];
 
