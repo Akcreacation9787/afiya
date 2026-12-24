@@ -163,7 +163,7 @@ export function WinDialog({ open, onOpenChange, result }: WinDialogProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="max-w-[26.5rem] gap-0 overflow-hidden border-0 bg-transparent p-0 shadow-none sm:max-w-[28rem]"
+        className="max-h-[92vh] max-w-[26.5rem] gap-0 overflow-y-auto border-0 bg-transparent p-0 shadow-none sm:max-w-[28rem]"
       >
         <div className="relative overflow-hidden rounded-[2rem] bg-cream-50 shadow-2xl ring-1 ring-gold-400/60">
           <button
@@ -178,7 +178,7 @@ export function WinDialog({ open, onOpenChange, result }: WinDialogProps) {
           {/* celebration header */}
           <div
             className={cn(
-              "relative overflow-hidden px-5 pt-8 pb-16 text-center text-cream-50",
+              "relative overflow-hidden px-5 pt-7 pb-14 text-center text-cream-50",
               isWin
                 ? "bg-gradient-to-br from-forest-700 via-forest-900 to-forest-950"
                 : "bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950",
@@ -192,31 +192,45 @@ export function WinDialog({ open, onOpenChange, result }: WinDialogProps) {
               </>
             )}
 
-            <div className="relative mx-auto mb-4 w-fit">
-              {isWin && (
-                <span className="animate-pulse-ring absolute inset-0 rounded-full bg-gold-300/60" aria-hidden="true" />
-              )}
-              <div
-                className={cn(
-                  "relative grid size-24 place-items-center overflow-hidden rounded-full text-5xl shadow-[0_14px_30px_rgba(0,0,0,0.3)] ring-4",
-                  isWin
-                    ? "bg-gradient-to-b from-cream-50 to-gold-200 ring-gold-400"
-                    : "bg-cream-50/10 ring-cream-50/20",
+            {offerImage ? (
+              <div className="relative mx-auto mb-4 w-full max-w-[16.5rem]">
+                {isWin && (
+                  <span className="animate-pulse-ring pointer-events-none absolute -inset-1 rounded-2xl bg-gold-300/35" aria-hidden="true" />
                 )}
-              >
-                {offerImage ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img src={offerImage} alt={prize.name} className="size-full object-cover" />
-                ) : (
-                  <span aria-hidden="true">{prize.icon}</span>
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={offerImage}
+                  alt={prize.name}
+                  className="relative mx-auto max-h-72 w-full rounded-2xl bg-forest-950/40 object-contain shadow-[0_14px_30px_rgba(0,0,0,0.4)] ring-2 ring-gold-400/80"
+                />
               </div>
-            </div>
+            ) : (
+              <div className="relative mx-auto mb-4 w-fit">
+                {isWin && (
+                  <span className="animate-pulse-ring absolute inset-0 rounded-full bg-gold-300/60" aria-hidden="true" />
+                )}
+                <div
+                  className={cn(
+                    "relative grid size-24 place-items-center overflow-hidden rounded-full text-5xl shadow-[0_14px_30px_rgba(0,0,0,0.3)] ring-4",
+                    isWin
+                      ? "bg-gradient-to-b from-cream-50 to-gold-200 ring-gold-400"
+                      : "bg-cream-50/10 ring-cream-50/20",
+                  )}
+                >
+                  <span aria-hidden="true">{prize.icon}</span>
+                </div>
+              </div>
+            )}
 
             <p className="relative text-[11px] font-extrabold tracking-[0.24em] text-gold-300 uppercase">{kicker}</p>
             <DialogTitle className="relative mt-2 font-display text-[1.75rem] leading-[1.1] font-black text-cream-50 sm:text-[2rem]">
               {title}
             </DialogTitle>
+            {offerImage && (
+              <p className="relative mx-auto mt-1.5 max-w-xs text-xs leading-relaxed font-medium text-cream-100/80">
+                {prize.description}
+              </p>
+            )}
             <p className="font-tamil relative mt-2 text-sm font-semibold text-gold-200 sm:text-base">{tamilLine}</p>
             <DialogDescription className="sr-only">
               {isWin
